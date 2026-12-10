@@ -29,12 +29,14 @@ class IrctcAadhaarLinkPage extends BasePage {
       .locator('button.ytp-play-button, button[aria-label="Pause video"]')
       .first();
     this.ytShareBtn = this.youtubeFrame
-      .locator('button.ytp-share-button, button[aria-label="Share"]')
+      .locator('button.ytp-share-button:visible, button[aria-label="Share"]:visible')
       .first();
-    this.ytShareDialog = this.youtubeFrame.locator('.ytp-share-panel, [role="dialog"]').first();
+    this.ytShareDialog = this.youtubeFrame
+      .locator('.ytp-share-panel:visible, bottom-sheet-container[aria-hidden="false"]:visible, [role="dialog"]:visible')
+      .first();
     this.ytWhatsAppOption = this.youtubeFrame
       .locator(
-        '.ytp-share-panel-service-button, a[aria-label*="WhatsApp"], a[href*="whatsapp"], a[href*="wa.me"]'
+        '.ytp-share-panel-service-button:visible, a[aria-label*="WhatsApp"]:visible, button[aria-label*="WhatsApp"]:visible, [aria-label*="WhatsApp"]:visible, a[href*="whatsapp"]:visible, a[href*="wa.me"]:visible'
       )
       .first();
   }

@@ -1,0 +1,70 @@
+const { HotelsPage } = require('../../PageObject/hotels/HotelsPage');
+
+class HotelsActions {
+  constructor(page) {
+    this.page = page;
+    this.hotelsPage = new HotelsPage(page);
+  }
+
+  async navigateToHotels() {
+    await this.hotelsPage.navigate('https://www.redbus.in/hotels');
+  }
+
+  async selectLocation(city) {
+    if (!(await this.hotelsPage.locationInput.isVisible().catch(() => false))) {
+      await this.hotelsPage.clickLocator(this.hotelsPage.locationButton);
+    }
+    await this.hotelsPage.fillLocator(this.hotelsPage.locationInput, city);
+    await this.hotelsPage.clickLocator(this.page.getByRole('option', { name: city, exact: true }));
+  }
+
+  async searchHotels() {
+    await this.hotelsPage.clickLocator(this.hotelsPage.searchHotelsButton);
+  }
+
+  async verifyHotelSearchResults(city) {
+    await this.hotelsPage.assertUrlMatches(/\/hotels\/search\?/, 15000);
+    await this.hotelsPage.assertUrlMatches(new RegExp(`city=${city}`), 15000);
+  }
+
+  async selectCheckInAndCheckOut(checkInOffset = 3, stayLength = 1) {
+    const checkInDate = new Date();
+    checkInDate.setDate(checkInDate.getDate() + checkInOffset);
+    const checkOutDate = new Date(checkInDate);
+    checkOutDate.setDate(checkOutDate.getDate() + stayLength);
+
+    await this.hotelsPage.clickLocator(this.hotelsPage.checkInButton);
+    const calendar = this.page.getByRole('dialog');
+    await calendar.waitFor({ state: 'visible', timeout: 15000 });
+
+    const dateLabel = (date) => date.toLocaleDateString('en-US', {
+      weekday: 'long', month: 'long', day: 'numeric', year: 'numeric',
+    });
+
+    await calendar.getByRole('button', { name: new RegExp(`^${dateLabel(checkInDate)}`) }).click();
+    await calendar.getByRole('button', { name: new RegExp(`^${dateLabel(checkOutDate)}`) }).click();
+  }
+
+  async changeRoomsAndAdults(roomCount = 2, adultCount = 3) {
+    await this.hotelsPage.clickLocator(this.hotelsPage.guestsButton);
+    const dialog = this.page.getByRole('dialog');
+    await dialog.waitFor({ state: 'visible', timeout: 15000 });
+
+    const roomsRow = dialog.getByText('Rooms', { exact: true }).locator('xpath=../..');
+    const adultsRow = dialog.getByText('Adults', { exact: true }).locator('xpath=../..');
+
+    if (roomCount > 1) await roomsRow.getByRole('button').nth(1).click();
+    if (adultCount > 2) await adultsRow.getByRole('button').nth(1).click();
+  }
+
+  async verifyFeatureSections() {
+    await this.page.getByRole('heading', { name: 'Pocket friendly, Verified stays', exact: true }).waitFor({ state: 'visible', timeout: 15000 });
+    await this.hotelsPage.locationButton.waitFor({ state: 'visible', timeout: 15000 });
+    await this.hotelsPage.checkInButton.waitFor({ state: 'visible', timeout: 15000 });
+    await this.hotelsPage.checkOutButton.waitFor({ state: 'visible', timeout: 15000 });
+    await this.hotelsPage.guestsButton.waitFor({ state: 'visible', timeout: 15000 });
+    await this.hotelsPage.searchHotelsButton.waitFor({ state: 'visible', timeout: 15000 });
+  }
+}
+
+module.exports = { HotelsActions };

@@ -16,5 +16,8 @@
   "devDependencies": {
     "@cucumber/cucumber": "^13.3.0",
     "@playwright/test": "^1.65.2"
+  },
+  "dependencies": {
+    "xlsx": "^0.18.5"
   }
 }

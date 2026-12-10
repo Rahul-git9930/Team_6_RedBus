@@ -1,0 +1,27 @@
+{
+  "search": {
+    "city": "Mumbai"
+  },
+  "dates": {
+    "checkInOffset": 3,
+    "stayLength": 1
+  },
+  "guests": {
+    "rooms": 2,
+    "adults": 3
+  },
+  "dataDrivenLocations": [
+    {
+      "city": "Mumbai",
+      "expectedCity": "Mumbai"
+    },
+    {
+      "city": "Delhi",
+      "expectedCity": "Delhi"
+    },
+    {
+      "city": "Bangalore",
+      "expectedCity": "Bangalore"
+    }
+  ]
+}
