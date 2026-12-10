@@ -1,4 +1,4 @@
-const { TrainTicketPage } = require('../PageObject/TrainTicketPage');
+const { TrainTicketPage } = require('../../PageObject/railways/TrainTicketPage');
 
 /**
  * TrainTicketActions instantiates TrainTicketPage and encapsulates
