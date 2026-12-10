@@ -1,6 +1,6 @@
 const { test } = require('@playwright/test');
-const { TrainTicketActions } = require('../PageAction/TrainTicketActions');
-const trainRoutesData = require('../../test-data/trainRoutesData.json');
+const { TrainTicketActions } = require('../../PageAction/railways/TrainTicketActions');
+const trainRoutesData = require('../../../test-data/railways/trainRoutesData.json');
 
 test.describe('TrainSearchFunctionality - Positive (TDD)', () => {
   test('TC_01_SearchTrains_ValidRouteAndDate_Positive', async ({ page }) => {

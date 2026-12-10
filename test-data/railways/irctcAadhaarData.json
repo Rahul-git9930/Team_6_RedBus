@@ -1,0 +1,7 @@
+{
+  "tc01AadhaarGuide": {
+    "expectedUrlPattern": "/railways/irctc-adhaar-link",
+    "expectedHeading": "Steps to link your IRCTC id with Aadhaar",
+    "playDurationMs": 3000
+  }
+}

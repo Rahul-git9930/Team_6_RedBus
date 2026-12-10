@@ -1,4 +1,4 @@
-const { BasePage } = require('../BaseClass/BasePage');
+const { BasePage } = require('../../BaseClass/BasePage');
 
 /**
  * TrainTicketPage extends BasePage and stores XPath locators

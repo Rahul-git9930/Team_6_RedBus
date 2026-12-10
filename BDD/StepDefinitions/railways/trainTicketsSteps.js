@@ -1,5 +1,5 @@
 const { Given, When, Then } = require('@cucumber/cucumber');
-const { TrainTicketActions } = require('../../tests/PageAction/TrainTicketActions');
+const { TrainTicketActions } = require('../../../tests/PageAction/railways/TrainTicketActions');
 
 Given('the user navigates to the redBus Railways page', async function () {
   this.trainActions = new TrainTicketActions(this.page);
