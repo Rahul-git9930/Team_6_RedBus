@@ -22,6 +22,34 @@
     {
       "city": "Bangalore",
       "expectedCity": "Bangalore"
+    },
+    {
+      "city": "Goa",
+      "expectedCity": "Goa"
+    },
+    {
+      "city": "Kolkata",
+      "expectedCity": "Kolkata"
+    },
+    {
+      "city": "Chennai",
+      "expectedCity": "Chennai"
+    },
+    {
+      "city": "Hyderabad",
+      "expectedCity": "Hyderabad"
+    },
+    {
+      "city": "Pune",
+      "expectedCity": "Pune"
+    },
+    {
+      "city": "Jaipur",
+      "expectedCity": "Jaipur"
+    },
+    {
+      "city": "Ahmedabad",
+      "expectedCity": "Ahmedabad"
     }
   ]
 }

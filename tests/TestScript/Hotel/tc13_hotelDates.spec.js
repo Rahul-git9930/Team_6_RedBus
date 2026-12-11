@@ -1,5 +1,5 @@
 const { test, expect } = require('@playwright/test');
-const { HotelsPage } = require('../PageObject/hotels/HotelsPage');
+const { HotelsPage } = require('../../PageObject/hotels/HotelsPage');
 
 test('TC_13 - Select check-in and check-out dates', async ({ page }) => {
   const hotels = new HotelsPage(page);

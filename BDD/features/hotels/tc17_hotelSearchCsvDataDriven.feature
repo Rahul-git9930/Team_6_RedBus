@@ -1,10 +1,10 @@
-Feature: Hotel Search - Data-Driven Multiple Locations
+Feature: Hotel Search - CSV Data-Driven Multiple Locations
 
   Background:
     Given the user navigates to the redBus Hotels page
 
-  @DataDriven @TC_16
-  Scenario Outline: TC_16_SearchHotels_MultipleLocations_DataDriven
+  @DataDriven @TC_17
+  Scenario Outline: TC_17_SearchHotels_CSVDataDriven
     When the user searches hotels in "<City>"
     Then the hotel search URL should contain city "<ExpectedCity>"
 
@@ -13,3 +13,5 @@ Feature: Hotel Search - Data-Driven Multiple Locations
       | Mumbai    | Mumbai       |
       | Delhi     | Delhi        |
       | Bangalore | Bangalore    |
+      | Goa       | Goa          |
+      | Kolkata   | Kolkata      |

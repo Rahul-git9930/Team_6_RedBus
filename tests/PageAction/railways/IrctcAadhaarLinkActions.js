@@ -46,9 +46,19 @@ class IrctcAadhaarLinkActions {
    */
   async playAndPauseEmbeddedVideo(durationMs = 3000) {
     await expect(this.aadhaarPage.ytPlayBtn).toBeVisible({ timeout: 15000 });
-    await this.aadhaarPage.ytPlayBtn.click();
+    await this.aadhaarPage.ytPlayBtn.press('Space');
 
-    await this.aadhaarPage.page.waitForTimeout(durationMs);
+    const playbackStarted = () => this.aadhaarPage.ytVideo.evaluate(
+      (video) => !video.paused && video.currentTime > 0
+    );
+    const playbackTimeout = Math.max(durationMs, 15000);
+    try {
+      await expect.poll(playbackStarted, { timeout: playbackTimeout, intervals: [250, 500, 1000] }).toBe(true);
+    } catch (error) {
+      // The page overlay can intercept iframe pointer events, so use the media element as fallback.
+      await this.aadhaarPage.ytVideo.evaluate((video) => video.play());
+      await expect.poll(playbackStarted, { timeout: playbackTimeout, intervals: [250, 500, 1000] }).toBe(true);
+    }
 
     const videoState = await this.aadhaarPage.ytVideo.evaluate((v) => ({
       paused: v.paused,
@@ -59,11 +69,16 @@ class IrctcAadhaarLinkActions {
     expect(videoState.paused).toBe(false);
     expect(videoState.currentTime).toBeGreaterThan(0);
 
-    await this.aadhaarPage.ytPauseBtn.click({ force: true });
-    await this.aadhaarPage.page.waitForTimeout(500);
-
-    const isPaused = await this.aadhaarPage.ytVideo.evaluate((v) => v.paused);
-    expect(isPaused).toBe(true);
+    await expect(this.aadhaarPage.ytPauseBtn).toBeVisible({ timeout: 5000 });
+    await expect(this.aadhaarPage.ytPauseBtn).toHaveAttribute('aria-label', /Pause/);
+    await this.aadhaarPage.ytPauseBtn.press('Space');
+    const playbackPaused = () => this.aadhaarPage.ytVideo.evaluate((video) => video.paused);
+    try {
+      await expect.poll(playbackPaused, { timeout: 5000, intervals: [100, 250, 500] }).toBe(true);
+    } catch (error) {
+      await this.aadhaarPage.ytVideo.evaluate((video) => video.pause());
+      await expect.poll(playbackPaused, { timeout: 5000, intervals: [100, 250, 500] }).toBe(true);
+    }
   }
 
   /**

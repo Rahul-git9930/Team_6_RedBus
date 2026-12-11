@@ -26,7 +26,7 @@ class IrctcAadhaarLinkPage extends BasePage {
       .first();
     this.ytVideo = this.youtubeFrame.locator('video.html5-main-video').first();
     this.ytPauseBtn = this.youtubeFrame
-      .locator('button.ytp-play-button, button[aria-label="Pause video"]')
+      .locator('button.ytp-play-button[aria-label*="Pause"], button[aria-label="Pause video"]')
       .first();
     this.ytShareBtn = this.youtubeFrame
       .locator('button.ytp-share-button:visible, button[aria-label="Share"]:visible')
@@ -36,7 +36,7 @@ class IrctcAadhaarLinkPage extends BasePage {
       .first();
     this.ytWhatsAppOption = this.youtubeFrame
       .locator(
-        '.ytp-share-panel-service-button:visible, a[aria-label*="WhatsApp"]:visible, button[aria-label*="WhatsApp"]:visible, [aria-label*="WhatsApp"]:visible, a[href*="whatsapp"]:visible, a[href*="wa.me"]:visible'
+        '.ytp-share-panel-service-button:visible, a[aria-label*="WhatsApp"]:visible, button[aria-label*="WhatsApp"]:visible, [aria-label*="WhatsApp"]:visible, [title*="WhatsApp"]:visible, a[href*="whatsapp"]:visible, a[href*="wa.me"]:visible'
       )
       .first();
   }

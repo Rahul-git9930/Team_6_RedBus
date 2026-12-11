@@ -1,3 +1,4 @@
+const { expect } = require('@playwright/test');
 const { HotelsPage } = require('../../PageObject/hotels/HotelsPage');
 
 class HotelsActions {
@@ -15,10 +16,15 @@ class HotelsActions {
       await this.hotelsPage.clickLocator(this.hotelsPage.locationButton);
     }
     await this.hotelsPage.fillLocator(this.hotelsPage.locationInput, city);
-    await this.hotelsPage.clickLocator(this.page.getByRole('option', { name: city, exact: true }));
+    const cityOption = this.page.getByRole('option', { name: city, exact: true });
+    const labeledCityOption = this.page.getByRole('option', { name: `${city}, city`, exact: true });
+    await this.hotelsPage.clickLocator(cityOption.or(labeledCityOption));
+    await this.hotelsPage.locationButton.getByText(city).waitFor({ state: 'visible', timeout: 10000 });
   }
 
   async searchHotels() {
+    await this.hotelsPage.searchHotelsButton.waitFor({ state: 'visible', timeout: 10000 });
+    await expect(this.hotelsPage.searchHotelsButton).toBeEnabled();
     await this.hotelsPage.clickLocator(this.hotelsPage.searchHotelsButton);
   }
 
