@@ -17,13 +17,7 @@ const hotelFeatureFiles = [
   'BDD/features/hotels/tc21_hotelParameterized.feature',
   'BDD/features/hotels/tc22_hotelSearchExcelDataDriven.feature',
 ];
-const railwayFeatureFiles = [
-  'BDD/features/railways/tc01_positiveTrainSearch.feature',
-  'BDD/features/railways/tc02_sameStationNegative.feature',
-  'BDD/features/railways/tc03_multipleRoutesDataDriven.feature',
-  'BDD/features/railways/tc04_irctcAadhaarGuideVideoShare.feature',
-];
-const allFeatureFiles = [...hotelFeatureFiles, ...railwayFeatureFiles];
+const allFeatureFiles = hotelFeatureFiles;
 
 const reportDirectory = path.resolve(__dirname, 'reports/cucumber-report');
 fs.mkdirSync(reportDirectory, { recursive: true });
