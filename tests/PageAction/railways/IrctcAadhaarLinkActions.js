@@ -87,8 +87,8 @@ class IrctcAadhaarLinkActions {
    */
   async openShareAndVerifyWhatsApp() {
     await expect(this.aadhaarPage.ytShareBtn).toBeVisible({ timeout: 10000 });
-    await this.aadhaarPage.ytShareBtn.click({ force: true });
-    await this.aadhaarPage.page.waitForTimeout(1500);
+    await this.aadhaarPage.ytShareBtn.click();
+    await expect(this.aadhaarPage.ytShareDialog).toBeVisible({ timeout: 10000 });
     await expect(this.aadhaarPage.ytWhatsAppOption).toBeVisible({ timeout: 10000 });
   }
 }

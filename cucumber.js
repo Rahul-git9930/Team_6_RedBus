@@ -15,7 +15,15 @@ const hotelFeatureFiles = [
   'BDD/features/hotels/tc19_hotelNegative.feature',
   'BDD/features/hotels/tc20_hotelStatic.feature',
   'BDD/features/hotels/tc21_hotelParameterized.feature',
+  'BDD/features/hotels/tc22_hotelSearchExcelDataDriven.feature',
 ];
+const railwayFeatureFiles = [
+  'BDD/features/railways/tc01_positiveTrainSearch.feature',
+  'BDD/features/railways/tc02_sameStationNegative.feature',
+  'BDD/features/railways/tc03_multipleRoutesDataDriven.feature',
+  'BDD/features/railways/tc04_irctcAadhaarGuideVideoShare.feature',
+];
+const allFeatureFiles = [...hotelFeatureFiles, ...railwayFeatureFiles];
 
 const reportDirectory = path.resolve(__dirname, 'reports/cucumber-report');
 fs.mkdirSync(reportDirectory, { recursive: true });
@@ -42,6 +50,10 @@ function createProfile({ paths, tags, reportName }) {
 }
 
 module.exports = {
+  all: createProfile({
+    paths: allFeatureFiles,
+    reportName: 'all',
+  }),
   default: createProfile({
     paths: hotelFeatureFiles,
     reportName: 'index',
@@ -73,6 +85,10 @@ module.exports = {
   tc21: createProfile({
     paths: ['BDD/features/hotels/tc21_hotelParameterized.feature'],
     reportName: 'tc21-parameterized',
+  }),
+  tc22: createProfile({
+    paths: ['BDD/features/hotels/tc22_hotelSearchExcelDataDriven.feature'],
+    reportName: 'tc22-excel',
   }),
   positive: createProfile({
     paths: hotelFeatureFiles,

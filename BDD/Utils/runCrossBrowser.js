@@ -37,7 +37,8 @@ function runBrowser(browser) {
   });
 }
 
-Promise.all(browsers.map(runBrowser)).then((results) => {
+async function main() {
+  const results = await Promise.all(browsers.map(runBrowser));
   const failed = results.filter((result) => !result.passed);
   if (failed.length) {
     console.error(`Browser suites failed: ${failed.map(({ browser }) => browser).join(', ')}`);
@@ -45,4 +46,9 @@ Promise.all(browsers.map(runBrowser)).then((results) => {
     console.log('All browser suites passed.');
   }
   process.exitCode = failed.length ? 1 : 0;
+}
+
+main().catch((error) => {
+  console.error('Could not prepare test artifact folders:', error.message);
+  process.exitCode = 1;
 });

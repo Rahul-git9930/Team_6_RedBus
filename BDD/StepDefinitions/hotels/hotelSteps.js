@@ -1,5 +1,8 @@
 const { Given, When, Then } = require('@cucumber/cucumber');
 const { expect } = require('@playwright/test');
+const fs = require('node:fs');
+const path = require('node:path');
+const XLSX = require('xlsx');
 const { HotelsActions } = require('../../../tests/PageAction/hotels/HotelsActions');
 const { HotelsPage } = require('../../../tests/PageObject/hotels/HotelsPage');
 const hotelData = require('../../../test-data/hotels/hotelsData.json');
@@ -16,6 +19,29 @@ When('the user searches hotels in {string}', async function (city) {
 
 When('the user searches hotels for each location in the following table', { timeout: 120 * 1000 }, async function (table) {
   for (const row of table.hashes()) {
+    await this.hotelsActions.navigateToHotels();
+    await this.hotelsActions.selectLocation(row.City);
+    await this.hotelsActions.searchHotels();
+    await this.hotelsActions.verifyHotelSearchResults(row.ExpectedCity);
+  }
+});
+
+Given('the hotel test data workbook is {string}', function (workbookPath) {
+  const resolvedPath = path.resolve(process.cwd(), workbookPath);
+  if (!fs.existsSync(resolvedPath)) {
+    throw new Error(`Hotel test data workbook not found: ${resolvedPath}`);
+  }
+
+  const workbook = XLSX.readFile(resolvedPath);
+  const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+  this.hotelExcelRows = firstSheet ? XLSX.utils.sheet_to_json(firstSheet) : [];
+  if (!this.hotelExcelRows.length || !('City' in this.hotelExcelRows[0]) || !('ExpectedCity' in this.hotelExcelRows[0])) {
+    throw new Error('The first worksheet must contain City and ExpectedCity column headers.');
+  }
+});
+
+When('the user searches hotels for every location in the Excel workbook', { timeout: 300 * 1000 }, async function () {
+  for (const row of this.hotelExcelRows) {
     await this.hotelsActions.navigateToHotels();
     await this.hotelsActions.selectLocation(row.City);
     await this.hotelsActions.searchHotels();

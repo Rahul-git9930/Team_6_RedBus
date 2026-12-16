@@ -8,7 +8,19 @@ class HotelsActions {
   }
 
   async navigateToHotels() {
-    await this.hotelsPage.navigate('https://www.redbus.in/hotels');
+    const url = 'https://www.redbus.in/hotels';
+    const maxAttempts = 2;
+
+    for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+      try {
+        await this.hotelsPage.navigate(url);
+        return;
+      } catch (error) {
+        const isTransientNavigationError = /ERR_HTTP2_PROTOCOL_ERROR|ERR_CONNECTION_CLOSED|Timeout .* exceeded/i.test(error.message);
+        if (!isTransientNavigationError || this.page.isClosed() || attempt === maxAttempts) throw error;
+        await new Promise((resolve) => setTimeout(resolve, 1000 * attempt));
+      }
+    }
   }
 
   async selectLocation(city) {

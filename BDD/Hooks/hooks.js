@@ -31,6 +31,7 @@ Before(async function (scenario) {
   this.browserName = (process.env.BROWSER || 'chromium').toLowerCase();
   const featurePath = scenario.pickle.uri.replace(/\\/g, '/');
   this.isHotelScenario = featurePath.includes('/features/hotels/');
+  this.artifactName = safeFileName(`${path.basename(featurePath, path.extname(featurePath))}-${scenario.pickle.name}`);
 
   const contextOptions = {
     viewport: { width: 1280, height: 720 },
@@ -62,15 +63,13 @@ After(async function (scenario) {
   const resultStatus = scenario.result?.status;
   const shouldSaveArtifacts = this.isHotelScenario &&
     (resultStatus === Status.PASSED || resultStatus === Status.FAILED);
-  const outcome = resultStatus === Status.PASSED ? 'passed' : 'failed';
   const video = shouldSaveArtifacts ? this.page?.video() : undefined;
   let screenshotPath;
   let videoPath;
 
   try {
     if (shouldSaveArtifacts && this.page && !this.page.isClosed()) {
-      const browserDirectory = path.join(this.browserName, outcome);
-      const fileName = `${safeFileName(scenario.pickle.name)}-${Date.now()}-${process.pid}`;
+      const browserDirectory = this.browserName;
       const screenshotDirectory = path.join(hotelArtifactsRoot, 'screenshots', browserDirectory);
       const videoDirectory = path.join(hotelArtifactsRoot, 'videos', browserDirectory);
       await Promise.all([
@@ -78,8 +77,8 @@ After(async function (scenario) {
         fs.mkdir(videoDirectory, { recursive: true }),
       ]);
 
-      screenshotPath = path.join(screenshotDirectory, `${fileName}.png`);
-      videoPath = path.join(videoDirectory, `${fileName}.webm`);
+      screenshotPath = path.join(screenshotDirectory, `${this.artifactName}.png`);
+      videoPath = path.join(videoDirectory, `${this.artifactName}.webm`);
       await this.page.screenshot({ path: screenshotPath, fullPage: true });
     }
   } catch (error) {

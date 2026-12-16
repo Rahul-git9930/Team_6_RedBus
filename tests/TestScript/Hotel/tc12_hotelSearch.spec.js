@@ -1,12 +1,12 @@
 const { test, expect } = require('@playwright/test');
-const { HotelsPage } = require('../../PageObject/hotels/HotelsPage');
+const { HotelsActions } = require('../../PageAction/hotels/HotelsActions');
 
 test('TC_12 - Search hotels in Mumbai', async ({ page }) => {
-  const hotels = new HotelsPage(page);
-  await hotels.navigate('https://www.redbus.in/hotels');
-  await expect(hotels.locationButton).toBeVisible();
+  const hotels = new HotelsActions(page);
+  await hotels.navigateToHotels();
+  await expect(hotels.hotelsPage.locationButton).toBeVisible();
   await hotels.selectLocation('Mumbai');
-  await expect(hotels.locationButton).toContainText('Mumbai');
+  await expect(hotels.hotelsPage.locationButton).toContainText('Mumbai');
   await hotels.searchHotels();
 
   await expect(page).toHaveURL(/\/hotels\/search\?/);
